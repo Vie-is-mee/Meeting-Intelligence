@@ -1,0 +1,5 @@
+{
+  "engine": "replay",
+  "model_id": "replay_events_only",
+  "notes": "Deterministic event-ledger replay configuration; makes zero network/API calls."
+}

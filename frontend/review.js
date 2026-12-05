@@ -1,7 +1,7 @@
 /* Human review is a separate layer. It never rewrites the original prediction. */
 (function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.MeetingReview=api;})(globalThis,()=>{
   const clone=value=>JSON.parse(JSON.stringify(value));
-  const statuses={decision:['proposed','agreed','conditional','reopened','withdrawn','open','unverified'],action:['assigned','cancelled','unverified'],issue:['open','reported_resolved','unverified'],request:['recorded','withdrawn','unverified'],feedback:['recorded','unverified'],knowledge:['unverified']};
+  const statuses={decision:['proposed','agreed','conditional','reopened','withdrawn','open','unverified'],action:['assigned','paused','cancelled','unverified'],issue:['open','reported_resolved','unverified'],request:['recorded','withdrawn','unverified'],feedback:['recorded','unverified'],knowledge:['unverified']};
   const editable=['kind','content','meeting_status','owner','supporter','due_raw','condition'];
   function create(analysis,id,source={}){return {version:1,id,source_metadata:clone(source),original_analysis:clone(analysis),records:analysis.records.map((r,index)=>({index,decision:'pending',draft:Object.fromEntries(editable.map(k=>[k,r[k]??null])),source_ids:[...r.evidence_ids],history:[]}))};}
   function actorName(actor){if(!String(actor||'').trim())throw new Error('Hãy nhập tên người rà soát.');return actor.trim();}

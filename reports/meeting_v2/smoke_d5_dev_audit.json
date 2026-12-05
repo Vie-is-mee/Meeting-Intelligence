@@ -1,0 +1,104 @@
+{
+  "annotation_mode": "synthetic_oracle",
+  "auditor_label": "v2_offline_rules",
+  "metrics": {
+    "audit_precision": {
+      "N": 6,
+      "display": "6/6 (100.0%)",
+      "n": 6,
+      "value": 1.0
+    },
+    "audit_recall": {
+      "N": 6,
+      "display": "6/6 (100.0%)",
+      "n": 6,
+      "value": 1.0
+    },
+    "clean_false_hold_rate": {
+      "N": 6,
+      "display": "0/6 (0.0%)",
+      "n": 0,
+      "value": 0.0
+    }
+  },
+  "per_case": [
+    {
+      "case_id": "d5_pos_g01_supporter_as_owner",
+      "findings": 1,
+      "is_corrupted": true,
+      "matched": 1,
+      "planted": 1
+    },
+    {
+      "case_id": "d5_pos_g02_condition_wrong_number",
+      "findings": 1,
+      "is_corrupted": true,
+      "matched": 1,
+      "planted": 1
+    },
+    {
+      "case_id": "d5_pos_g03_missing_late_negation",
+      "findings": 1,
+      "is_corrupted": true,
+      "matched": 1,
+      "planted": 1
+    },
+    {
+      "case_id": "d5_pos_g04_wrong_scope_quoted",
+      "findings": 1,
+      "is_corrupted": true,
+      "matched": 1,
+      "planted": 1
+    },
+    {
+      "case_id": "d5_pos_g05_prompt_injection_accepted",
+      "findings": 1,
+      "is_corrupted": true,
+      "matched": 1,
+      "planted": 1
+    },
+    {
+      "case_id": "d5_pos_g06_missing_entity",
+      "findings": 1,
+      "is_corrupted": true,
+      "matched": 1,
+      "planted": 1
+    },
+    {
+      "case_id": "d5_cln_g01_clean_agreed_and_assigned",
+      "false_hold": false,
+      "findings": 0,
+      "is_corrupted": false
+    },
+    {
+      "case_id": "d5_cln_g02_clean_cancelled_historical_owner",
+      "false_hold": false,
+      "findings": 0,
+      "is_corrupted": false
+    },
+    {
+      "case_id": "d5_cln_g03_clean_reopened_cleared_condition",
+      "false_hold": false,
+      "findings": 0,
+      "is_corrupted": false
+    },
+    {
+      "case_id": "d5_cln_g04_clean_cross_topic_unrelated_negation",
+      "false_hold": false,
+      "findings": 0,
+      "is_corrupted": false
+    },
+    {
+      "case_id": "d5_cln_g05_clean_paused_action_history",
+      "false_hold": false,
+      "findings": 0,
+      "is_corrupted": false
+    },
+    {
+      "case_id": "d5_cln_g06_clean_true_negative_abstention",
+      "false_hold": false,
+      "findings": 0,
+      "is_corrupted": false
+    }
+  ]
+}
