@@ -1,4 +1,30 @@
-# Meeting Intelligence — Mission 3
+# Meeting-Intelligence V2 — Evidence-Grounded Temporal Intelligence Lab
+
+> **Upgrade layer (`meeting_intelligence/v2/`) preserving Mission 2 (`main`) & Mission 3 (`mission3/improvement-20261021`) baselines untouched.**
+
+Meeting-Intelligence V2 is an offline-first, evidence-grounded Vietnamese meeting event extraction, temporal state tracking, and evaluation lab focused on **structured information extraction, event coreference, field-level provenance, source-centric coverage scanning, and trustworthy evaluation**.
+
+- **Architecture & Threat Model:** [ARCHITECTURE.md](reports/meeting_v2/ARCHITECTURE.md) · [THREAT_MODEL.md](reports/meeting_v2/THREAT_MODEL.md) · [LIMITATIONS.md](reports/meeting_v2/LIMITATIONS.md)
+- **Benchmark & Reproducibility:** [BENCHMARK_PROTOCOL.md](reports/meeting_v2/BENCHMARK_PROTOCOL.md) · [DATA_CARD.md](reports/meeting_v2/DATA_CARD.md) · [REPRODUCE.md](reports/meeting_v2/REPRODUCE.md)
+- **Engineering Ledgers:** [PROGRESS.md](docs/meeting-v2/PROGRESS.md) · [DECISIONS.md](docs/meeting-v2/DECISIONS.md) · [AUDIT_REGISTER.md](docs/meeting-v2/AUDIT_REGISTER.md) · [CV_EVIDENCE.md](docs/meeting-v2/CV_EVIDENCE.md)
+
+### Verified Offline P0 Capabilities (CPU-only — Live LLM `T08` Not Yet Authorized)
+
+- **Immutable source & token-aware chunking:** Exact Unicode code-point span validation (`text[start:end] == quote` + SHA256), lossless long-turn splitting, disjoint core ownership with overlap windows, and bounded split-on-overflow recovery.
+- **Event coreference & temporal state machine:** Global event IDs independent of LLM `issue_key`, BM25+alias+hard-blocker linking with ambiguity/orphan holds, current-vs-history field tracking, cancellation non-reactivation, and explicit-anchor `zoneinfo` date normalization.
+- **Non-mutating verification & source-centric coverage:** V0 structural + V1 field-scoped checks, independent core-window lexical scanner (`coverage_mode=lexical_only`) with `GapPacket` deferral ledger, record-scoped audit packets, bounded dry-run repair with auto-rollback, and separate `publication_status` vs `semantic_state`.
+- **Synthetic benchmark + independent oracle (`benchmarks/meeting_v2/`):** Deterministic `D1` (48 groups), `D2` LongMeeting Stress (12 groups / 36 cases), and `D5` AuditBench (24 balanced pairs) with AST-verified zero-production-import oracle and 1-1 Kuhn-Munkres bipartite scorer.
+- **Offline verification status (2026-12-05):** `327 passed, 25 subtests` (`python -m pytest -q tests`: 293 legacy + 34 V2), `17/17` Node tests, `0/6` clean false-hold rate and `6/6` recall/precision on `D5 AuditBench dev` (vs `0/6` no-op control), `0/12` `safe_release_risk` on `D1 dev` narrow `offline_rules` smoke (`test_frozen` kept sealed). **No live LLM improvement is claimed before `T08`.**
+
+```bash
+python -m pytest -q tests
+node --test tests/deploy.test.cjs tests/review.test.cjs tests/v2/v2_ui.test.cjs
+python -m meeting_intelligence.v2.cli --help
+```
+
+---
+
+## Archived Submission — Meeting Intelligence (Mission 3)
 
 **Trí tuệ cuộc họp · NextGen AI Talent 2026 · Bài test C**
 
