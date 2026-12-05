@@ -1,0 +1,76 @@
+/* Additive styling for Meeting-Intelligence V2 Lab Inspector panel (WCAG AA/AAA contrast) */
+.v2-lab-panel {
+  margin-top: 1.5rem;
+  border: 1px solid var(--line, #e4e9e3);
+  border-radius: 10px;
+  padding: 1.1rem 1.25rem;
+  background: var(--surface, #ffffff);
+  color: var(--ink, #182d2b);
+  box-shadow: var(--shadow, 0 4px 18px #162e2610);
+}
+.v2-badge {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #b7d7c8;
+  border-radius: 4px;
+  font-size: 11px;
+  padding: 4px 8px;
+  font-weight: 600;
+  background: var(--teal-light, #eaf4ef);
+  color: #124d40;
+}
+.v2-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  margin: 0.75rem 0;
+}
+.v2-controls label {
+  margin: 0;
+  color: var(--ink, #182d2b);
+}
+.v2-controls input {
+  padding: 0.45rem 0.6rem;
+  border-radius: 6px;
+  border: 1px solid #b9c5bc;
+  background: #ffffff;
+  color: var(--ink, #182d2b);
+  min-width: 240px;
+}
+.v2-status-banner {
+  padding: 0.65rem 0.85rem;
+  border-radius: 6px;
+  border: 1px solid #d5e0d7;
+  background: #f5f8f5;
+  color: var(--ink, #182d2b);
+  margin-bottom: 0.75rem;
+  font-size: 0.9rem;
+}
+.v2-card {
+  border: 1px solid var(--line, #e4e9e3);
+  border-radius: 8px;
+  padding: 0.75rem;
+  margin-bottom: 0.65rem;
+  background: #ffffff;
+  color: var(--ink, #182d2b);
+}
+.v2-card h4 {
+  margin: 0 0 0.35rem 0;
+  color: var(--ink, #182d2b);
+}
+.v2-meta,
+.v2-history,
+.v2-snippet,
+.v2-queue-item {
+  font-size: 0.86rem;
+  margin-top: 0.25rem;
+  line-height: 1.5;
+  color: #243b37;
+}
+.v2-snippet mark {
+  background: #fde68a;
+  color: #182d2b;
+  padding: 0 2px;
+  border-radius: 3px;
+}

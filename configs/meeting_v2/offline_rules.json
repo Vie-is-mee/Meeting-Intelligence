@@ -1,0 +1,27 @@
+{
+  "engine": "offline_rules",
+  "model_id": "offline_rules_v2",
+  "chunk_config": {
+    "model_context_limit": 8192,
+    "configured_input_limit": 4096,
+    "system_prompt_tokens": 600,
+    "schema_overhead_tokens": 300,
+    "output_reserve_tokens": 1536,
+    "safety_margin_tokens": 256,
+    "core_target_tokens": 1200,
+    "left_overlap_tokens": 200,
+    "right_overlap_tokens": 200,
+    "max_chunk_input_tokens": 2400,
+    "max_split_depth": 2
+  },
+  "budget_config": {
+    "max_provider_attempts": 12,
+    "max_input_tokens_total": 24000,
+    "max_output_tokens_total": 8000,
+    "max_repair_rounds": 1,
+    "max_repair_calls": 2,
+    "max_link_llm_calls": 2,
+    "max_concurrency": 1,
+    "deadline_s": 180.0
+  }
+}

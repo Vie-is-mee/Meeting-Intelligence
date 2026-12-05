@@ -16,22 +16,24 @@ Choose the SPEECH ACT, not a default proposal:
 - "Các điều kiện chưa được xác nhận đạt" reports unmet/unverified prerequisites. It does NOT reopen the choice or make it unresolved. Do not emit an unresolved event for this sentence.
 - Example: "Chốt mở beta nếu test đạt 200" -> conditional_agreement. "Sửa điều kiện: test đạt 120 và không có lỗi" -> conditional_agreement with the new complete condition. "Chưa xác nhận test đạt" -> keep the conditional decision; no new decision-state event.
 - "Mở lại / rút lời chốt, hôm nay chưa quyết định" is reopen after an earlier agreement. Withdrawing a choice without reopening it is withdrawal. A choice never agreed and still undecided is unresolved.
+- "Hôm nay chưa chọn X hay Y", "chưa chốt nhà cung cấp", or "giữ benchmark cho lần sau, hôm nay chưa chọn thư viện" mean unresolved/open choice, NOT a selected proposal or an agreed winner. Do not mistake a decision to defer work for an agreement to select an option.
 - "Đã chốt X nhưng chưa được triển khai, chờ phê duyệt" is execution_blocked, not reopen. Copy the specific approval/prerequisite into condition. If the same sentence both agrees and blocks, emit agreement then execution_blocked.
 
 Task identity and responsibility:
+- Mission 3 CR C2: "Cái này team mình xử lý nhé" is collective intent, NOT a personal assignment by the speaker. Do not infer owner or due_raw, even from speaker metadata. If "cái này" has no referent, abstain from an asserted assignment or hold for review. Preserve later explicitly accepted named assignee/deadline.
 - Use one stable issue_key per REAL task/choice throughout the meeting. An assignment, reassignment and deadline_change for the SAME task must reuse that key. Do not make separate _deadline/_owner keys. Different tasks with similar wording must remain separate.
 - assignment/reassignment requires actual acceptance or explicit assignment. A request, "chưa giao", "chưa nhận", an offer if free, or a question about ownership is not an assignment.
 - A direct instruction naming a responsible person and concrete work ("Lệ chuẩn bị tài liệu, hạn sáng mai") IS explicit assignment, not merely request_made. A later "Tôi nhận" confirms the SAME action; keep the original task, owner and deadline unless actually changed. Do not create an additional request solely to repeat that assignment.
 - Keep the lifecycle of accepted work in kind action. Stopping/cancelling that work and confirming "tôi không tiếp tục" are action_cancelled or redundant confirmation, not a separate decision/withdrawal. Repeated cancellation confirmation must not create a new record.
 - Do not collapse independent requirements or business choices into that action: cancelling an implementation task does not withdraw the customer's requirement or reopen an independently agreed scope. Retain separate request/decision records when their source states distinct facts, especially when explicitly reaffirmed.
 - "X không còn là người phụ trách" does NOT assign the task to X. A confirmation that ownership is unchanged does not create another assignment.
-- "Hủy / không tiếp tục việc đã giao" is action_cancelled on that task key, not decision/withdrawal. Cancellation alone does not explicitly remove the historical owner.
+- "Hủy / không tiếp tục việc đã giao" is action_cancelled on that task key, not decision/withdrawal. Cancellation alone does not explicitly remove the historical owner.\n- "Tạm dừng / tạm hoãn việc X" is action_paused for that SAME task key, not a permanent cancellation and not merely deadline_change. Keep historical owner and task; if the pause also explicitly removes a date ("hủy deadline"), add due_raw to clear_fields. A hypothetical "nếu tạm dừng" or "không tạm dừng" is NOT a pause. A later explicit assignment/acceptance can resume the work.
 - value must describe the task/content, not just the change of owner or deadline. deadline_change has value null and only updates due_raw/clear_fields. Never invent an ISO date, owner, deadline or authority.
 - Relative timing such as "trước lần thử tiếp theo" belongs in due_raw even on a request without an owner. A time to check availability is not a deadline. Null means no update; explicitly removed fields use clear_fields.
 
 Allowed kind/event_type pairs:
 decision: proposal, counterproposal, agreement, conditional_agreement, reopen, unresolved, withdrawal, execution_blocked.
-action: assignment, reassignment, deadline_change, action_cancelled.
+action: assignment, reassignment, deadline_change, action_paused, action_cancelled.
 issue: issue_reported, issue_reported_resolved.
 request: request_made, request_changed, request_withdrawn.
 feedback: feedback_given.
@@ -68,11 +70,31 @@ def extract_events(utterances: list[Utterance], client: LLMClient, *, warnings: 
             raise LLMError("LLM trích dẫn mã câu không có trong transcript; chưa công bố kết quả")
     source = {u.id:u.text for u in utterances}
     for event in parsed.events:
+        if event.kind == 'decision' and event.event_type in {'proposal', 'counterproposal'}:
+            # Re-type only when BOTH value and cited source explicitly state
+            # there was no selection; never guess an alternative or an owner.
+            no_choice = r'(?i)\b(?:chưa|không)\s+(?:chốt|chọn|quyết\s+định)\b'
+            if (re.search(no_choice, event.value or '') and
+                    any(re.search(no_choice, source[s]) for s in event.source_ids)):
+                event.event_type = 'unresolved'
+                if warnings is not None:
+                    warnings.append('Lựa chọn chưa chốt được giữ đúng trạng thái theo nội dung và nguồn: '
+                                    + ', '.join(event.source_ids))
+    for event in parsed.events:
         if event.kind == 'decision' and event.event_type == 'unresolved' and not re.search(
             r'\b(?:chưa|không)\s+(?:chốt|chọn|quyết\s+định)\b',event.value or '',re.IGNORECASE
         ):
             # Only restore a literal uncertainty statement, never guess a task
             # from its topic or merge an orphan change with another task.
+            # A source can mention both no date AND no assignee.
+            # Preserve a literally quoted no-owner event, rather than
+            # overwriting its decision target with the entire mixed line.
+            original=(event.value or '').strip().casefold()
+            if (original and re.search(
+                r'(?i)\b(?:chưa|không)\s+(?:giao(?:\s+việc)?|phân\s+công)\b',
+                original
+            ) and any(original in source[s].casefold() for s in event.source_ids)):
+                continue
             quotes = [source[s] for s in event.source_ids]
             explicit = [q for q in quotes if re.match(r'(?i)^(?:hôm nay\s+)?chưa\s+(?:chốt|chọn|quyết\s+định)\b',q)]
             if explicit:

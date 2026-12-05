@@ -1,0 +1,53 @@
+name: Meeting-Intelligence V2 Offline CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  offline-verification:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install minimal dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt pytest
+
+      - name: Prepare legacy M2 detached worktree required by Mission 3 Stage 3.5 readiness test
+        run: git worktree add --detach tmp/m2-submission submission-a-ui-v2-20261015
+
+      - name: Run legacy regression test suite
+        run: python -m pytest -q tests --ignore=tests/v2
+
+      - name: Run V2 unit, property, oracle, and integration tests
+        run: python -m pytest -q tests/v2
+
+      - name: Run frontend and V2 UI Node tests
+        run: node --test tests/deploy.test.cjs tests/review.test.cjs tests/v2/v2_ui.test.cjs
+
+      - name: Verify deterministic synthetic benchmark generation and validation
+        run: |
+          python -m meeting_intelligence.v2.cli generate-sim --seed 20261205 --profile full_p0 --out /tmp/mi_v2_b1
+          python -m meeting_intelligence.v2.cli generate-sim --seed 20261205 --profile full_p0 --out /tmp/mi_v2_b2
+          diff -u /tmp/mi_v2_b1/dataset_manifest.json /tmp/mi_v2_b2/dataset_manifest.json
+          python -m meeting_intelligence.v2.cli validate-dataset --manifest /tmp/mi_v2_b1/dataset_manifest.json
+
+      - name: Run offline vertical slice smoke and evaluator
+        run: |
+          python -m meeting_intelligence.v2.cli run --inputs /tmp/mi_v2_b1/inputs/d1_meeting_sim_dev.jsonl --config configs/meeting_v2/offline_rules.json --out /tmp/mi_v2_run_d1_dev
+          python -m meeting_intelligence.v2.cli evaluate --run /tmp/mi_v2_run_d1_dev --gold /tmp/mi_v2_b1/gold/d1_meeting_sim_dev.jsonl --out /tmp/mi_v2_eval_d1_dev.json
+          python -m meeting_intelligence.v2.cli run --inputs /tmp/mi_v2_b1/inputs/d5_audit_bench_dev.jsonl --config configs/meeting_v2/offline_rules.json --out /tmp/mi_v2_run_d5_dev
+          python -m meeting_intelligence.v2.cli evaluate --run /tmp/mi_v2_run_d5_dev --gold /tmp/mi_v2_b1/gold/d5_audit_bench_dev.jsonl --out /tmp/mi_v2_eval_d5_dev.json

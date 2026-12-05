@@ -11,3 +11,6 @@ logs/
 dist/
 tmp/
 *.sqlite
+*.sqlite-wal
+*.sqlite-shm
+runs/meeting_v2/
