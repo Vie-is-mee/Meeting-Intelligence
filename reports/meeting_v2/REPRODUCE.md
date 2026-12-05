@@ -27,7 +27,7 @@ git worktree remove --force /tmp/meeting-baseline-a
 
 ## 3. Run All Software, Property, Oracle, and UI Tests
 
-> Note: Pass explicit `tests` or `tests/v2` paths if a local `tmp/` worktree exists in your workspace.
+> Note: Pass explicit `tests` or `tests/v2` paths if a local `tmp/` worktree exists in your workspace. On a fresh clone, legacy Mission 3 Stage 3.5 readiness test expects `git worktree add --detach tmp/m2-submission submission-a-ui-v2-20261015`.
 
 ```bash
 # Legacy Mission 2/3 regression suite + V2 suite combined

@@ -26,6 +26,9 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt pytest
 
+      - name: Prepare legacy M2 detached worktree required by Mission 3 Stage 3.5 readiness test
+        run: git worktree add --detach tmp/m2-submission submission-a-ui-v2-20261015
+
       - name: Run legacy regression test suite
         run: python -m pytest -q tests --ignore=tests/v2
 
