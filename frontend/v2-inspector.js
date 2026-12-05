@@ -404,7 +404,8 @@
       }
       statusEl.textContent = 'Đang chạy V2 offline pipeline...';
       try {
-        const res = await fetch('/api/v2/analyze', {
+        const apiBase = (globalThis.MEETING_CONFIG?.apiBaseUrl || '').replace(/\/+$/, '');
+        const res = await fetch(`${apiBase}/api/v2/analyze`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
@@ -414,6 +415,12 @@
             timezone: anchor ? 'Asia/Ho_Chi_Minh' : null,
           }),
         });
+        const contentType = res.headers?.get?.('content-type') || '';
+        if (!contentType.includes('application/json')) {
+          statusEl.textContent =
+            'Bản demo tĩnh không có backend /api/v2/analyze. Chạy "python -X utf8 web.py" trên máy cục bộ rồi mở http://127.0.0.1:8765 để chạy V2 offline.';
+          return;
+        }
         const data = await res.json();
         if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
         renderSafe(data.result);

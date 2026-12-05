@@ -1,6 +1,6 @@
 # Meeting-Intelligence V2 — Evidence-Grounded Temporal Intelligence Lab
 
-> **Upgrade layer (`meeting_intelligence/v2/`) preserving Mission 2 (`main`) & Mission 3 (`mission3/improvement-20261021`) baselines untouched.**
+> **Upgrade layer (`meeting_intelligence/v2/`) on `main`, preserving frozen Mission 2 Baseline A (`baseline-a-20261014`, `submission-a-ui-v2-20261015`, `archive/mission2-main`) & Mission 3 core behavior untouched.**
 
 Meeting-Intelligence V2 is an offline-first, evidence-grounded Vietnamese meeting event extraction, temporal state tracking, and evaluation lab focused on **structured information extraction, event coreference, field-level provenance, source-centric coverage scanning, and trustworthy evaluation**.
 
@@ -34,10 +34,11 @@ python -m meeting_intelligence.v2.cli --help
 
 **[Trải nghiệm Mission 3](https://meeting-intelligence-m3.vercel.app/)** · **[Mã nguồn Mission 3](https://github.com/Vie-is-mee/Meeting-Intelligence/tree/mission3/improvement-20261021)** · **[Báo cáo trước/sau](docs/MISSION3_C2_BEFORE_AFTER_RESULTS.md)** · **[Bằng chứng kiểm thử](docs/MISSION3_STAGE7BC_COMPLETENESS_20261024.md)**
 
-| Phiên bản | Nhánh | Mục đích |
+| Phiên bản | Nhánh / Tag | Mục đích |
 | --- | --- | --- |
-| Mission 2 | [`main`](https://github.com/Vie-is-mee/Meeting-Intelligence/tree/main) | Sản phẩm gốc, giữ nguyên để đối chiếu |
-| **Mission 3** | [`mission3/improvement-20261021`](https://github.com/Vie-is-mee/Meeting-Intelligence/tree/mission3/improvement-20261021) | Cải tiến độ tin cậy, xử lý Change Request C2 và đánh giá bổ sung |
+| **V2 + Mission 3** | [`main`](https://github.com/Vie-is-mee/Meeting-Intelligence/tree/main) | Bản chính thức: Meeting-Intelligence V2 Lab (`meeting_intelligence/v2/`) + Mission 3 |
+| Nhánh phát triển M3/V2 | [`mission3/improvement-20261021`](https://github.com/Vie-is-mee/Meeting-Intelligence/tree/mission3/improvement-20261021) | Nhánh phát triển Mission 3 (C2) và hợp nhất nâng cấp V2 |
+| Mission 2 / Baseline A | [`archive/mission2-main`](https://github.com/Vie-is-mee/Meeting-Intelligence/tree/archive/mission2-main) · tag [`submission-a-ui-v2-20261015`](https://github.com/Vie-is-mee/Meeting-Intelligence/tree/submission-a-ui-v2-20261015) · tag [`baseline-a-20261014`](https://github.com/Vie-is-mee/Meeting-Intelligence/tree/baseline-a-20261014) | Sản phẩm Mission 2 / Baseline A nguyên gốc khóa bất biến để đối chiếu |
 
 ---
 
